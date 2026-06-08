@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextWatery</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 6.5C3 4.015 5.015 2 7.5 2S12 4.015 12 6.5c0 3.5-4.5 9-4.5 9S3 10 3 6.5z" fill="#0EA5E9"/>
+            <circle cx="7.5" cy="6.5" r="1.8" fill="white"/>
+            <path d="M13 4h7M13 8h5M13 12h7M13 16h4" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">TextWatery</span>
+      </div>
+      <div class="header-actions">
+        <label class="toggle" title="Enable/Disable TextWatery">
+          <input type="checkbox" id="enableToggle" checked />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Status bar -->
+    <div class="status-bar" id="statusBar">
+      <span id="statusText">Active — <span id="snippetCount">0</span> snippets</span>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-icon" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search snippets…" autocomplete="off" />
+    </div>
+
+    <!-- Snippet list -->
+    <div class="snippet-list" id="snippetList">
+      <div class="loading-state" id="loadingState">Loading…</div>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <p>No snippets yet.</p>
+        <p>Create your first one below.</p>
+      </div>
+    </div>
+
+    <!-- New snippet form (collapsible) -->
+    <div class="new-snippet-area" id="newSnippetArea" style="display:none">
+      <div class="form-row">
+        <input type="text" id="newShortcode" class="input-field shortcode-field" placeholder="/shortcode" autocomplete="off" spellcheck="false" />
+        <input type="text" id="newTitle" class="input-field" placeholder="Title" autocomplete="off" />
+      </div>
+      <textarea id="newBody" class="input-field textarea-field" placeholder="Snippet text…" rows="3"></textarea>
+      <div class="form-actions">
+        <button class="btn btn-ghost" id="cancelNewBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveNewBtn">Save snippet</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button class="btn btn-outline new-btn" id="newSnippetBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        New snippet
+      </button>
+      <button class="btn btn-ghost dashboard-btn" id="openDashboardBtn" title="Open full dashboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </button>
+      <button class="btn btn-ghost dashboard-btn" id="openGuideBtn" title="Åbn guide & testside">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        Guide
+      </button>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

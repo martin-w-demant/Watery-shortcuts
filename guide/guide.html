@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextWatery — Guide & Test</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #f0f9ff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Header ── */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .hero-icon {
+      width: 56px; height: 56px;
+      background: #0EA5E9;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero h1 { font-size: 28px; font-weight: 700; color: #0c4a6e; }
+    .hero p  { font-size: 15px; color: #475569; margin-top: 4px; }
+
+    /* ── Status badge ── */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 40px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .dot.active { background: #22c55e; animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.5; }
+    }
+
+    /* ── Sections ── */
+    h2 {
+      font-size: 18px; font-weight: 700;
+      color: #0c4a6e;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #bae6fd;
+    }
+    section { margin-bottom: 48px; }
+
+    /* ── Cards ── */
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .card-sub   { font-size: 13px; color: #64748b; }
+
+    /* ── Works / Doesn't work grid ── */
+    .compat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .compat-col h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .compat-col.works h3    { color: #16a34a; }
+    .compat-col.nope  h3    { color: #dc2626; }
+    .compat-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .compat-item .icon { font-size: 16px; line-height: 1.4; flex-shrink: 0; }
+
+    /* ── Step list ── */
+    .steps { list-style: none; }
+    .steps li {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #0EA5E9; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-body { padding-top: 3px; font-size: 14px; }
+    .step-body strong { display: block; font-weight: 600; margin-bottom: 2px; }
+
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      color: #0284C7;
+    }
+
+    kbd {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    /* ── Snippet table ── */
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #64748b;
+      padding: 8px 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    /* ── Test area ── */
+    .test-box {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .test-box-header {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .test-box-header .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; animation: pulse 2s infinite;
+    }
+    .test-fields { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .test-field-label {
+      font-size: 12px; font-weight: 600; color: #64748b;
+      text-transform: uppercase; letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+    .test-input {
+      width: 100%;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .test-input:focus { border-color: #0EA5E9; box-shadow: 0 0 0 3px #bae6fd55; }
+    .test-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .test-hint {
+      font-size: 12px; color: #94a3b8; margin-top: 6px;
+    }
+
+    /* ── Expansion log ── */
+    #expansionLog {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #475569;
+      min-height: 50px;
+    }
+    .log-entry {
+      display: flex; align-items: center; gap: 8px;
+      padding: 4px 0;
+      animation: fadeIn .2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .log-code { color: #0284C7; font-family: monospace; font-weight: 600; }
+    .log-arrow { color: #94a3b8; }
+    .log-title { color: #16a34a; }
+    .log-time  { margin-left: auto; color: #94a3b8; font-size: 11px; }
+
+    /* ── Tip box ── */
+    .tip {
+      background: #f0f9ff;
+      border-left: 3px solid #0EA5E9;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #0c4a6e;
+      margin-top: 12px;
+    }
+    .tip strong { font-weight: 700; }
+
+    /* ── Snippet counter badge ── */
+    #snippetStatus {
+      font-size: 13px; color: #475569; margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 6.5C3 4.015 5.015 2 7.5 2S12 4.015 12 6.5c0 3.5-4.5 9-4.5 9S3 10 3 6.5z" fill="white"/>
+          <circle cx="7.5" cy="6.5" r="1.8" fill="#0EA5E9"/>
+          <path d="M14 4h7M14 8h5M14 12h7M14 16h4" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>TextWatery — Guide</h1>
+        <p>Skriv en shortcode, tryk mellemrum, og din tekst ekspanderer automatisk.</p>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="status-badge">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Tjekker status…</span>
+    </div>
+
+    <!-- ── 1. Hurtig start ── -->
+    <section>
+      <h2>1. Hurtig start — sådan bruger du det</h2>
+      <ul class="steps">
+        <li>
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Gå til en hjemmeside med et tekstfelt</strong>
+            Gmail, LinkedIn, Twitter/X, et kontaktformular — et hvert normalt tekstfelt virker.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Klik i tekstfeltet og begynd at skrive din shortcode</strong>
+            F.eks. <code>/ty</code> — du ser bogstaverne fremkomme som normalt.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Tryk <kbd>mellemrum</kbd> eller et tegnsætningstegn</strong>
+            Shortcoden forsvinder og erstattes med din fulde snippettekst. Et blåt tooltip vises kort øverst.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Administrér dine snippets</strong>
+            Klik på TextWatery-ikonet i Chrome's toolbar og brug popup'en, eller åbn fuldt Dashboard.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ── 2. Standard snippets ── -->
+    <section>
+      <h2>2. Disse snippets er installeret som standard</h2>
+      <div id="snippetStatus">Indlæser snippets…</div>
+      <table id="snippetTable" style="display:none">
+        <thead>
+          <tr>
+            <th>Shortcode</th>
+            <th>Titel</th>
+            <th>Tekst (preview)</th>
+          </tr>
+        </thead>
+        <tbody id="snippetTableBody"></tbody>
+      </table>
+      <div class="tip">
+        <strong>Trigger:</strong> Skriv shortcoden og tryk <kbd>mellemrum</kbd>, <kbd>Enter</kbd> eller et tegnsætningstegn (punktum, komma, etc.).
+      </div>
+    </section>
+
+    <!-- ── 3. Test-område ── -->
+    <section>
+      <h2>3. Test det her — live testområde</h2>
+      <div class="test-box">
+        <div class="test-box-header">
+          <span class="live-dot"></span>
+          Live testområde — skriv en shortcode her og se det virke
+        </div>
+        <div class="test-fields">
+          <div>
+            <div class="test-field-label">Enkelt linje (input)</div>
+            <input type="text" class="test-input" id="testInput" placeholder="Prøv: /ty og tryk mellemrum…" autocomplete="off" />
+            <div class="test-hint">Eksempel: skriv <code>/ty</code> + <kbd>mellemrum</kbd></div>
+          </div>
+          <div>
+            <div class="test-field-label">Flerlinjet (textarea)</div>
+            <textarea class="test-input test-textarea" id="testTextarea" placeholder="Prøv /addr her…"></textarea>
+            <div class="test-hint">Eksempel: skriv <code>/addr</code> + <kbd>mellemrum</kbd></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <div class="test-field-label" style="margin-bottom:8px">Ekspansionslog</div>
+        <div id="expansionLog">
+          <span style="color:#94a3b8;font-size:13px">Ingen ekspansioner endnu — prøv at skrive en shortcode ovenfor.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. Kompatibilitet ── -->
+    <section>
+      <h2>4. Hvor virker det — og hvor virker det ikke?</h2>
+      <div class="compat-grid">
+        <div class="compat-col works">
+          <h3>✅ Virker</h3>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>Alle normale hjemmesider</strong> med tekstfelter</span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>Gmail</strong> (compose-feltet)</span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>LinkedIn</strong> — beskeder, opslag</span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>Twitter/X</strong> — tweets, DM'er</span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>Slack</strong> (web-version)</span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>Notion</strong></span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>Kontaktformularer</strong> overalt på nettet</span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>CRM-systemer</strong> i browser</span></div>
+          <div class="compat-item"><span class="icon">✅</span><span><strong>Denne testside</strong> (prøv ovenfor!)</span></div>
+        </div>
+        <div class="compat-col nope">
+          <h3>❌ Virker IKKE</h3>
+          <div class="compat-item"><span class="icon">❌</span><span><strong>Chrome adressebar</strong> (øverste linje i browseren) — Chrome tillader aldrig extensions her</span></div>
+          <div class="compat-item"><span class="icon">❌</span><span><strong>Google Docs</strong> — bruger et custom canvas-editor, ikke standard HTML. Selv TextBlaze har problemer her</span></div>
+          <div class="compat-item"><span class="icon">❌</span><span><strong>Google Sheets</strong> — samme årsag som Docs</span></div>
+          <div class="compat-item"><span class="icon">❌</span><span><strong>Desktop apps</strong> (Word, Outlook desktop, etc.) — kræver en separat desktop-app</span></div>
+          <div class="compat-item"><span class="icon">❌</span><span><strong>Kodepassword-felter</strong> — slukket med vilje af sikkerhedshensyn</span></div>
+        </div>
+      </div>
+      <div class="tip">
+        <strong>Husk:</strong> Efter du har loadet extensionen, skal du <strong>refreshe eksisterende tabs</strong> (F5) — ellers er content scriptet ikke injiceret i dem. Nye tabs virker automatisk.
+      </div>
+    </section>
+
+    <!-- ── 5. Fejlfinding ── -->
+    <section>
+      <h2>5. Fejlfinding</h2>
+      <div class="card">
+        <div class="card-title">❓ Det virker ikke på en side</div>
+        <div class="card-sub">Refresh siden (F5) — content scriptet injiceres kun i nye/refreshede tabs. Tjek at extensionen er enabled i popup'en.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">❓ Popup'en viser 0 snippets</div>
+        <div class="card-sub">Gå til <strong>chrome://extensions</strong>, find TextWatery, klik "Remove" og "Load unpacked" igen for at re-installere og køre install-logikken.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">❓ Expansion virker, men React/Vue siden opdaterer ikke sin state</div>
+        <div class="card-sub">TextWatery dispatcher en native <code>InputEvent</code> der bør fungere. Hvis en specifik app stadig ikke reagerer, rapporter det — vi kan tilføje en app-specifik workaround.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">❓ Shortcoden trigger ikke ved mellemrum</div>
+        <div class="card-sub">Tjek at shortcoden starter præcis som gemt (f.eks. <code>/ty</code> ikke <code>ty</code>). Shortcoden skal starte ved ordgrænsen — lige efter mellemrum, linjeskift, eller felt-start.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">❓ Vil se fejlbeskeder i konsollen</div>
+        <div class="card-sub">Åbn DevTools (F12) på en side → Console. TextWatery logger ikke til console i normal drift. For at debugge: højreklik på extensionsikonet → "Inspect popup" for popup-fejl, eller gå til chrome://extensions → TextWatery → "Service Worker" for background-fejl.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ── Check extension status ──
+    const dot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+
+    chrome.runtime.sendMessage({ type: 'GET_ALL_DATA' }, (response) => {
+      if (chrome.runtime.lastError || !response) {
+        dot.classList.remove('active');
+        statusText.textContent = 'Kunne ikke forbinde til extensionen — prøv at genindlæse siden.';
+        return;
+      }
+
+      const snippets = response.snippets || [];
+      const settings = response.settings || {};
+      const enabled = settings.enabled !== false;
+
+      dot.classList.toggle('active', enabled);
+      statusText.textContent = enabled
+        ? `Aktiv — ${snippets.length} snippets klar`
+        : `Deaktiveret — ${snippets.length} snippets (slå til i popup'en)`;
+
+      // Render snippet table
+      const table = document.getElementById('snippetTable');
+      const tbody = document.getElementById('snippetTableBody');
+      const statusEl = document.getElementById('snippetStatus');
+
+      if (snippets.length === 0) {
+        statusEl.textContent = 'Ingen snippets fundet. Geninstaller extensionen.';
+      } else {
+        statusEl.style.display = 'none';
+        table.style.display = 'table';
+        snippets.forEach((s) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><code>${esc(s.shortcode)}</code></td>
+            <td>${esc(s.title)}</td>
+            <td style="color:#64748b;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((s.body||'').slice(0, 80))}${(s.body||'').length > 80 ? '…' : ''}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    });
+
+    // ── Expansion log ──
+    const log = document.getElementById('expansionLog');
+    let logEmpty = true;
+
+    chrome.runtime.onMessage.addListener((msg) => {
+      if (msg.type === 'EXPANSION_EVENT') {
+        addLogEntry(msg.shortcode, msg.title);
+      }
+    });
+
+    // Monitor the test fields for changes (simple heuristic: if value shrinks and grows significantly)
+    function monitorField(el) {
+      let lastLen = 0;
+      el.addEventListener('input', () => {
+        const diff = el.value.length - lastLen;
+        if (diff > 10) {
+          // Likely an expansion happened
+        }
+        lastLen = el.value.length;
+      });
+    }
+    monitorField(document.getElementById('testInput'));
+    monitorField(document.getElementById('testTextarea'));
+
+    function addLogEntry(shortcode, title) {
+      if (logEmpty) {
+        log.innerHTML = '';
+        logEmpty = false;
+      }
+      const now = new Date().toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = `
+        <span class="log-code">${esc(shortcode)}</span>
+        <span class="log-arrow">→</span>
+        <span class="log-title">${esc(title)}</span>
+        <span class="log-time">${now}</span>
+      `;
+      log.insertBefore(entry, log.firstChild);
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextWatery Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <svg class="brand-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 6.5C3 4.015 5.015 2 7.5 2S12 4.015 12 6.5c0 3.5-4.5 9-4.5 9S3 10 3 6.5z" fill="#0EA5E9"/>
+            <circle cx="7.5" cy="6.5" r="1.8" fill="white"/>
+            <path d="M13 4h7M13 8h5M13 12h7M13 16h4" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">TextWatery</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="snippets">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          Snippets
+        </button>
+        <button class="nav-item" data-view="folders">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          Folders
+        </button>
+        <button class="nav-item" data-view="import-export">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="8 17 12 21 16 17"/>
+            <line x1="12" y1="11" x2="12" y2="21"/>
+            <path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/>
+          </svg>
+          Import / Export
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+        <button class="nav-item" data-view="sync">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+            <path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+          </svg>
+          Team Sync
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="enable-row">
+          <span>Extension active</span>
+          <label class="toggle">
+            <input type="checkbox" id="globalToggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- ── Snippets View ── -->
+      <section class="view active" id="view-snippets">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title">Snippets</h1>
+            <span class="badge" id="snippetBadge">0</span>
+          </div>
+          <div class="view-actions">
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="text" id="snippetSearch" placeholder="Search…" class="search-input" />
+            </div>
+            <div class="folder-filter-wrap">
+              <select id="folderFilter" class="select-field">
+                <option value="">All folders</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="addSnippetBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              New snippet
+            </button>
+          </div>
+        </div>
+
+        <!-- Snippet editor panel (hidden until new/edit) -->
+        <div class="editor-panel" id="editorPanel" style="display:none">
+          <div class="editor-header">
+            <h2 class="editor-title" id="editorTitle">New snippet</h2>
+            <button class="icon-btn" id="closeEditorBtn" title="Close">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="editor-body">
+            <div class="field-group">
+              <label class="field-label">Shortcode</label>
+              <input type="text" id="editorShortcode" class="field-input monospace" placeholder="/shortcode" autocomplete="off" spellcheck="false" />
+              <p class="field-hint">Start with / (e.g. /ty, /addr, /sig)</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Title</label>
+              <input type="text" id="editorTitle2" class="field-input" placeholder="Give this snippet a name" autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Snippet text</label>
+              <textarea id="editorBody" class="field-textarea" placeholder="The text that will be inserted when the shortcode is typed…" rows="6"></textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Folder</label>
+              <select id="editorFolder" class="field-select">
+                <option value="">No folder</option>
+              </select>
+            </div>
+          </div>
+          <div class="editor-footer">
+            <button class="btn btn-ghost" id="cancelEditorBtn">Cancel</button>
+            <button class="btn btn-primary" id="saveEditorBtn">Save snippet</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table class="data-table" id="snippetTable">
+            <thead>
+              <tr>
+                <th>Shortcode</th>
+                <th>Title</th>
+                <th>Preview</th>
+                <th>Folder</th>
+                <th class="col-actions"></th>
+              </tr>
+            </thead>
+            <tbody id="snippetTableBody">
+              <tr class="empty-row"><td colspan="5">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── Folders View ── -->
+      <section class="view" id="view-folders">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title">Folders</h1>
+          </div>
+          <div class="view-actions">
+            <button class="btn btn-primary" id="addFolderBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              New folder
+            </button>
+          </div>
+        </div>
+        <div class="folder-grid" id="folderGrid">
+          <div class="empty-state">No folders yet.</div>
+        </div>
+      </section>
+
+      <!-- ── Import / Export View ── -->
+      <section class="view" id="view-import-export">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title">Import / Export</h1>
+          </div>
+        </div>
+        <div class="content-cards">
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Export snippets</h3>
+            <p class="card-desc">Download all your snippets as a JSON file. Use this to back up your data or share with teammates.</p>
+            <button class="btn btn-primary" id="exportBtn">Export JSON</button>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Import snippets</h3>
+            <p class="card-desc">Import snippets from a TextWatery JSON file. Existing snippets with the same ID will be skipped.</p>
+            <button class="btn btn-outline" id="importBtn">Choose file…</button>
+            <input type="file" id="importFileInput" accept=".json" style="display:none" />
+            <div class="import-result" id="importResult" style="display:none"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Settings View ── -->
+      <section class="view" id="view-settings">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title">Settings</h1>
+          </div>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Extension enabled</div>
+              <div class="setting-desc">Toggle snippet expansion on/off globally across all websites.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="settingEnabled" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Show expansion indicator</div>
+              <div class="setting-desc">Display a small tooltip when a snippet is expanded.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="settingIndicator" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section-title">About</div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">TextWatery</div>
+              <div class="setting-desc">Version 1.0.0 — Smart text snippet expander for Chrome &amp; Edge</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Team Sync View ── -->
+      <section class="view" id="view-sync">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title">Team Sync</h1>
+            <span class="badge badge-info" id="syncStatus">Local only</span>
+          </div>
+        </div>
+
+        <!-- Login form (when not authenticated) -->
+        <div id="syncLoginPanel">
+          <div class="sync-info-card">
+            <div class="sync-info-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+                <path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Sync snippets across your team</h3>
+              <p>Connect a Supabase project to share snippets with your team in real time. TextWatery works perfectly in local-only mode — sync is optional.</p>
+            </div>
+          </div>
+
+          <div class="settings-list">
+            <div class="field-group" style="padding: 20px 24px 0">
+              <label class="field-label">Supabase Project URL</label>
+              <input type="text" id="supabaseUrl" class="field-input monospace" placeholder="https://xxxxxxxxxxxx.supabase.co" autocomplete="off" />
+            </div>
+            <div class="field-group" style="padding: 12px 24px 0">
+              <label class="field-label">Supabase Anon Key</label>
+              <input type="text" id="supabaseKey" class="field-input monospace" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…" autocomplete="off" />
+              <p class="field-hint">Find these in your Supabase project settings → API.</p>
+            </div>
+            <div style="padding: 16px 24px 20px; display: flex; gap: 10px; border-bottom: 1px solid var(--gray-100);">
+              <button class="btn btn-primary" id="saveSupabaseBtn">Save &amp; connect</button>
+              <button class="btn btn-ghost" id="clearSupabaseBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="settings-list" style="margin-top: 24px;" id="supabaseAuthPanel" style="display:none">
+            <h3 style="padding: 20px 24px 0; font-size: 15px; color: var(--gray-800);">Sign in</h3>
+            <div class="field-group" style="padding: 12px 24px 0">
+              <label class="field-label">Email</label>
+              <input type="email" id="syncEmail" class="field-input" placeholder="you@company.com" autocomplete="email" />
+            </div>
+            <div class="field-group" style="padding: 12px 24px 0">
+              <label class="field-label">Password</label>
+              <input type="password" id="syncPassword" class="field-input" placeholder="Password" />
+            </div>
+            <div class="sync-error" id="syncError" style="display:none"></div>
+            <div style="padding: 16px 24px 20px; display: flex; gap: 10px;">
+              <button class="btn btn-primary" id="signInBtn">Sign in</button>
+              <button class="btn btn-outline" id="signUpBtn">Create account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authenticated panel -->
+        <div id="syncAuthenticatedPanel" style="display:none">
+          <div class="sync-info-card success">
+            <div class="sync-info-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Connected</h3>
+              <p id="syncUserEmail">Signed in as —</p>
+            </div>
+          </div>
+          <div style="padding: 16px 0; display:flex; gap:10px;">
+            <button class="btn btn-primary" id="syncNowBtn">Sync now</button>
+            <button class="btn btn-ghost" id="signOutBtn">Sign out</button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Folder dialog -->
+  <div class="modal-overlay" id="folderModal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="folderModalTitle">New folder</h3>
+        <button class="icon-btn" id="closeFolderModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">Folder name</label>
+          <input type="text" id="folderName" class="field-input" placeholder="e.g. Personal, Sales, Support" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancelFolderModal">Cancel</button>
+        <button class="btn btn-primary" id="saveFolderModal">Save folder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" style="display:none"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
